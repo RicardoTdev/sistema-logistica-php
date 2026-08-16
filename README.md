@@ -11,8 +11,21 @@ Sistema web para gestao de veiculos, motoristas e vinculos entre eles, desenvolv
 - Composer
 - Autoload PSR-4
 
+## Arquitetura
+
+O projeto utiliza uma separacao em camadas:
+
+- Entity: representa as entidades do sistema e realiza validacoes dos dados.
+- Repository: responsavel pelo acesso e persistencia dos dados no banco utilizando PDO.
+- Service: concentra as regras de negocio do sistema.
+- Database: responsavel pela conexao com o banco de dados.
+- index.php: interface web e processamento das requisicoes.
+
+O autoload das classes e realizado pelo Composer utilizando PSR-4.
+
 ## Estrutura do projeto
 
+```text
 src/
 ├── Database/
 │   └── Connection.php
@@ -32,111 +45,106 @@ src/
 index.php
 database.sql
 style.css
+composer.json
+Funcionalidades
+Veiculos
+Cadastro de veiculos
+Listagem de veiculos
+Edicao de veiculos
+Ativacao e inativacao de veiculos
+Validacao de placa
+Validacao de modelo e marca
+Validacao do ano
+Motoristas
+Cadastro de motoristas
+Listagem de motoristas
+Edicao de motoristas
+Ativacao e inativacao de motoristas
+Validacao de nome
+Validacao de CPF
+Vinculos
+Vincular veiculo a motorista
+Listar vinculos ativos
+Encerrar vinculos
+Historico de vinculos
+Impedir motorista com vinculo ativo de receber outro veiculo
+Impedir veiculo com vinculo ativo de receber outro motorista
+Somente veiculos e motoristas ativos podem ser vinculados
+Regras de negocio
 
-## Funcionalidades
-
-### Veiculos
-
-- Cadastro de veiculos
-- Listagem de veiculos
-- Edicao de veiculos
-- Ativacao e inativacao de veiculos
-- Validacao de placa
-- Validacao de modelo e marca
-- Validacao do ano
-
-### Motoristas
-
-- Cadastro de motoristas
-- Listagem de motoristas
-- Edicao de motoristas
-- Ativacao e inativacao de motoristas
-- Validacao de nome
-- Validacao de CPF
-
-### Vinculos
-
-- Vincular veiculo a motorista
-- Listar vinculos ativos
-- Encerrar vinculos
-- Historico de vinculos
-- Impedir motorista com vinculo ativo de receber outro veiculo
-- Impedir veiculo com vinculo ativo de receber outro motorista
-- Somente veiculos e motoristas ativos podem ser vinculados
-
-## Regras de negocio
-
-As regras de negocio ficam concentradas na camada Service.
+As principais regras de negocio ficam concentradas na camada Service.
 
 Um motorista nao pode possuir dois vinculos ativos simultaneamente.
-
 Um veiculo nao pode possuir dois motoristas ativos simultaneamente.
-
-Quando um vinculo e encerrado, ele nao e excluido do banco de dados. A data de encerramento e registrada para manter o historico.
-
 Veiculos e motoristas inativos nao podem participar de novos vinculos.
-
-## Validacoes
-
-### Placa
+Um vinculo encerrado nao e excluido do banco de dados.
+Ao encerrar um vinculo, a data de encerramento e registrada para preservar o historico.
+Validacoes
+Placa
 
 Sao aceitos os formatos:
 
-- ABC1234
-- ABC1D23
-
-### CPF
+ABC1234
+ABC1D23
+CPF
 
 O CPF deve conter 11 digitos.
 
-### Ano
+Ano
 
 O ano do veiculo deve estar entre 1950 e 2027.
 
-## Banco de dados
+Banco de dados
 
 O arquivo database.sql contem a estrutura necessaria para criar o banco logistica e as tabelas:
 
-- veiculos
-- motoristas
-- veiculo_motorista
+veiculos
+motoristas
+veiculo_motorista
 
-As tabelas possuem chaves primarias, chaves estrangeiras e restricoes de unicidade para placa e CPF.
+As tabelas utilizam:
 
-## Seguranca
+Chaves primarias
+Chaves estrangeiras
+Restricao UNIQUE para placa
+Restricao UNIQUE para CPF
+Campos para controle de vinculos e historico
+Seguranca
 
-- PDO com Prepared Statements para acesso ao banco
-- htmlspecialchars() para exibicao de dados na pagina
-- Validacao dos dados antes da persistencia
-- Separacao entre Entity, Repository e Service
+O projeto utiliza:
 
-## Como instalar
+PDO com Prepared Statements para acesso ao banco
+htmlspecialchars() para exibicao segura de dados no HTML
+Validacao dos dados antes da persistencia
+Separacao entre Entity, Repository e Service
+Como instalar
+Coloque o projeto dentro da pasta htdocs do XAMPP.
+Entre na pasta do projeto pelo terminal.
+Execute composer install.
+Crie o banco de dados utilizando o arquivo database.sql.
+Inicie o Apache e o MySQL pelo XAMPP.
+Acesse o projeto pelo navegador.
+Testes
 
-1. Coloque o projeto dentro da pasta htdocs do XAMPP.
-2. Entre na pasta do projeto pelo terminal.
-3. Execute composer install.
-4. Crie o banco utilizando o arquivo database.sql.
-5. Inicie Apache e MySQL pelo XAMPP.
-6. Acesse o projeto pelo navegador.
+O projeto possui scripts PHP para testar:
 
-## Testes
+Validacao de dados
+Conexao com o banco
+Repository de veiculos
+Repository de motoristas
+Repository de vinculos
 
-O projeto possui testes para:
-
-- Validacao de dados
-- Conexao com o banco
-- Repository de veiculos
-- Repository de motoristas
-- Repository de vinculos
-
-Comandos:
+Execute:
 
 php teste_validacao.php
 php teste_conexao.php
 php teste_motorista_repository.php
 php teste_veiculo_repository.php
 php teste_veiculo_motorista_repository.php
+Repositorio
 
-## Autor
+https://github.com/RicardoTdev/sistema-logistica-php
+
+Autor
 
 Henrique Torres
