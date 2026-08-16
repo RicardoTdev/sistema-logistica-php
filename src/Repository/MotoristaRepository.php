@@ -28,6 +28,30 @@ class MotoristaRepository
         return (int) $this->pdo->lastInsertId();
     }
 
+    public function atualizar(int $id, Motorista $motorista): bool
+    {
+        $sql = "UPDATE motoristas
+                SET nome = :nome, cpf = :cpf, ativo = :ativo
+                WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            'nome'  => $motorista->getNome(),
+            'cpf'   => $motorista->getCpf(),
+            'ativo' => $motorista->isAtivo() ? 1 : 0,
+            'id'    => $id,
+        ]);
+    }
+
+    public function excluir(int $id): bool
+    {
+        $sql = "DELETE FROM motoristas WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute(['id' => $id]);
+    }
+
     public function buscarPorId(int $id): ?array
     {
         $sql = "SELECT * FROM motoristas WHERE id = :id";

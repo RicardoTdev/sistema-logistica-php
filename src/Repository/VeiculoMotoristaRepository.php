@@ -36,6 +36,14 @@ class VeiculoMotoristaRepository
         return $stmt->execute(['id' => $id]);
     }
 
+    public function excluir(int $id): bool
+    {
+        $sql = "DELETE FROM veiculo_motorista WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute(['id' => $id]);
+    }
+
     public function listarAtivos(): array
     {
         $sql = "SELECT vm.id, v.placa, v.modelo, m.nome AS motorista

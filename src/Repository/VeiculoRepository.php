@@ -30,6 +30,32 @@ class VeiculoRepository
         return (int) $this->pdo->lastInsertId();
     }
 
+    public function atualizar(int $id, Veiculo $veiculo): bool
+    {
+        $sql = "UPDATE veiculos
+                SET placa = :placa, modelo = :modelo, marca = :marca, ano = :ano, ativo = :ativo
+                WHERE id = :id";
+
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            'placa'  => $veiculo->getPlaca(),
+            'modelo' => $veiculo->getModelo(),
+            'marca'  => $veiculo->getMarca(),
+            'ano'    => $veiculo->getAno(),
+            'ativo'  => $veiculo->isAtivo() ? 1 : 0,
+            'id'     => $id,
+        ]);
+    }
+
+    public function excluir(int $id): bool
+    {
+        $sql = "DELETE FROM veiculos WHERE id = :id";
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute(['id' => $id]);
+    }
+
     public function buscarPorId(int $id): ?array
     {
         $sql = "SELECT * FROM veiculos WHERE id = :id";
