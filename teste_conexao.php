@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/src/Entity/Database/Connection.php';
+require_once __DIR__ . '/src/Database/Connection.php';
 require_once __DIR__ . '/src/Entity/Veiculo.php';
 require_once __DIR__ . '/src/Repository/VeiculoRepository.php';
 

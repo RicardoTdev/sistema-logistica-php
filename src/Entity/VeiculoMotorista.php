@@ -12,7 +12,9 @@ class VeiculoMotorista
 
     private int $idMotorista;
 
-    private bool $ativo;
+    private ?\DateTimeImmutable $dataInicio = null;
+
+    private ?\DateTimeImmutable $dataFim = null;
 
     public function __construct(
         int $idVeiculo,
@@ -20,7 +22,6 @@ class VeiculoMotorista
     ) {
         $this->idVeiculo = $idVeiculo;
         $this->idMotorista = $idMotorista;
-        $this->ativo = true;
     }
 
     public function getId(): ?int
@@ -38,13 +39,23 @@ class VeiculoMotorista
         return $this->idMotorista;
     }
 
-    public function isAtivo(): bool
+    public function getDataInicio(): ?\DateTimeImmutable
     {
-        return $this->ativo;
+        return $this->dataInicio;
+    }
+
+    public function getDataFim(): ?\DateTimeImmutable
+    {
+        return $this->dataFim;
+    }
+
+    public function estaAtivo(): bool
+    {
+        return $this->dataFim === null;
     }
 
     public function encerrar(): void
     {
-        $this->ativo = false;
+        $this->dataFim = new \DateTimeImmutable();
     }
 }

@@ -5,7 +5,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/vendor/autoload.php';
 
 use App\Database\Connection;
-use App\Entity\VeiculoMotorista;
 use App\Repository\VeiculoMotoristaRepository;
 
 try {
@@ -13,17 +12,42 @@ try {
 
     $repository = new VeiculoMotoristaRepository($pdo);
 
-    $vinculo = new VeiculoMotorista(2, 1);
+    echo "=== TESTE DO REPOSITORY DE VEICULO/MOTORISTA ===\n\n";
 
-    $id = $repository->vincular($vinculo);
-    echo "Vínculo criado com sucesso! ID: $id\n";
+    echo "Vinculos ativos atualmente:\n";
 
-    echo "\nListando vínculos ativos:\n";
     $ativos = $repository->listarAtivos();
 
-    foreach ($ativos as $v) {
-        echo "- Vínculo {$v['id']} | Placa: {$v['placa']} | Modelo: {$v['modelo']} | Motorista: {$v['motorista']}\n";
+    if (empty($ativos)) {
+        echo "Nenhum vinculo ativo encontrado.\n";
+    } else {
+        foreach ($ativos as $v) {
+            echo "- ID {$v['id']} | Placa: {$v['placa']} | Modelo: {$v['modelo']} | Motorista: {$v['motorista']}\n";
+        }
     }
+
+    echo "\nTeste motoristaTemVinculoAtivo():\n";
+
+    foreach ([1, 2, 3] as $idMotorista) {
+        $resultado = $repository->motoristaTemVinculoAtivo($idMotorista);
+
+        echo "Motorista ID {$idMotorista}: "
+            . ($resultado ? 'possui vinculo ativo' : 'nao possui vinculo ativo')
+            . "\n";
+    }
+
+    echo "\nTeste veiculoTemVinculoAtivo():\n";
+
+    foreach ([1, 2] as $idVeiculo) {
+        $resultado = $repository->veiculoTemVinculoAtivo($idVeiculo);
+
+        echo "Veiculo ID {$idVeiculo}: "
+            . ($resultado ? 'possui vinculo ativo' : 'nao possui vinculo ativo')
+            . "\n";
+    }
+
+    echo "\nTeste concluido sem inserir novos registros.\n";
+
 } catch (\PDOException $e) {
-    echo 'Erro: ' . $e->getMessage();
+    echo 'Erro: ' . $e->getMessage() . PHP_EOL;
 }
